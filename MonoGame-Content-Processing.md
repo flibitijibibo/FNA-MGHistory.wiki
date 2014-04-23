@@ -96,7 +96,7 @@ The following is a list of the specialized MonoGame content processors and detai
 ![content processors image](http://www.jmawebtechnologies.com/JMAWebTechnologies/media/monogameimages/monoGameProcessors.png)
  
 ### MonoGame Texture
-This processor serves as a replacement for _Texutre - XNA Framework_ with the same properties.
+This processor serves as a replacement for _Texture - XNA Framework_ with the same properties.
 #### PVRTC 
 The MonoGame Texture processor will automatically generate iOS compatible PVRTC compressed textures when you use the Texture Format of DxtCompressed and the `<MonoGamePlatform>iOS</MonoGamePlatform>` property.
 
