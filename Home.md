@@ -6,6 +6,12 @@ http://www.gamasutra.com/blogs/MichaelHicks/20140623/219612/Converting_an_XNA4_G
 
 FNA 1.0's changes will steamroll over just about everything we could possibly document for beginners, so they will not be available until that time.
 
+### User Documentation
+
+Documentation for customers running FNA games can currently be found on the PCGamingWiki:
+
+http://pcgamingwiki.com/wiki/Engine:FNA
+
 ### Roadmap
 
 This is what's left before FNA 1.0:
