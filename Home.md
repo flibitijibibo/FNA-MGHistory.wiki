@@ -6,11 +6,13 @@ http://www.gamasutra.com/blogs/MichaelHicks/20140623/219612/Converting_an_XNA4_G
 
 FNA 1.0's changes will steamroll over just about everything we could possibly document for beginners, so they will not be available until that time.
 
-### Using the FNA Game Window in System.Windows.Forms
+### Using the FNA GameWindow in System.Windows.Forms
 
 For an example on how to use FNA's `GameWindow.Handle` IntPtr for System.Windows.Forms, see this example:
 
 https://gist.github.com/flibitijibibo/cf282bfccc1eaeb47550
+
+Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border. (Be sure to `ApplyChanges()` afterward!)
 
 ### User Documentation
 
