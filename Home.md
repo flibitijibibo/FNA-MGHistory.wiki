@@ -12,7 +12,7 @@ For an example on how to use FNA's `GameWindow.Handle` IntPtr for System.Windows
 
 https://gist.github.com/flibitijibibo/cf282bfccc1eaeb47550
 
-Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border. (Be sure to `ApplyChanges()` afterward!)
+Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border.
 
 ### User Documentation
 
