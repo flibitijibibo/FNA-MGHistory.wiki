@@ -1,6 +1,6 @@
 While we have set out to make our XNA reimplementation as portable as possible, this work can only ever make XNA itself portable. We cannot make your game portable automatically!
 
-Here are some common things that we've seen that will get in the way of making your game 100% portable.
+Here are some common things we've seen that will get in the way of making your game 100% portable.
 
 ### File Paths
 Here are three things you may get hit by when running an FNA title on Linux and Mac OS X:
