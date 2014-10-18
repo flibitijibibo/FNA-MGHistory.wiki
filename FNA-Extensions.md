@@ -1,0 +1,106 @@
+FNA, in rare cases, will provide extensions to the XNA 4.0 Refresh specification in order to simplify often-unportable tasks, provide feature parity with other projects such as the MonoGame project, etc.
+
+This is the full list of extensions found in FNA, and how they should be used.
+
+### IsBorderlessEXT
+`public bool IsBorderlessEXT { get; set; }` is a new property for `GameWindow` that gives you the ability to show/hide the window border without having to perform direct interop on the `Handle` pointer.
+
+To use the IsBorderlessEXT extension:
+```
+public void ApplyVideoSettings()
+{
+	graphicsDeviceManager.ApplyChanges();
+
+	/* We recommend setting this after calling ApplyChanges! */
+	game.Window.IsBorderlessEXT = wantsBorderless;
+}
+```
+
+### GetGUIDEXT
+`public static string GetGUIDEXT(PlayerIndex playerIndex)` is a new method for `GamePad` that allows you to get the hardware GUID for a given controller. Since GUIDs are organized differently depending on the OS, we have abstracted the GUID string into a shortened, unified format that is consistent across operating systems.
+
+To use the GetGUIDEXT extension:
+```
+public void IsPS4Controller()
+{
+	/* Try to only do this once on initialization! It's slow! */
+	return GamePad.GetGUIDEXT(index).Equals("4c05c405");
+}
+```
+
+### SetLightBarEXT
+`public static void SetLightBarEXT(PlayerIndex playerIndex, Color color)` is a new method for `GamePad` that allows you to set the color of the light bar on a DualShock 4 controller.
+
+Currently this is only supported on Linux. The following guide can be used by customers to enable this feature for their controller:
+
+
+To access this feature, simply allow write permission to the `brightness` files for the red/blue/green LEDs via `Code|/sys/class/leds/`. For example:
+
+```
+cd /sys/class/leds/
+chmod 777 0003:054C:05C4.0021:red/brightness
+chmod 777 0003:054C:05C4.0021:green/brightness
+chmod 777 0003:054C:05C4.0021:blue/brightness
+```
+
+Note that the folder noted above can change per instance, but the constant value is `054C:05C4`, the hardware ID for the DualShock 4. Also note that you will need root access to run the chmod operations.
+
+
+To use the SetLightBarEXT extension:
+
+```
+public void UpdateLightBar()
+{
+	if (playerIsDead)
+	{
+		GamePad.SetLightBarEXT(index, Color.Red);
+	}
+	else
+	{
+		GamePad.SetLightBarEXT(index, Color.Green);
+	}
+}
+```
+
+### TextInputEXT
+`public static class Microsoft.Xna.Framework.TextInputEXT` is a new class that partially abstracts text input event handling.
+
+To use the TextInputEXT extension:
+```
+using Microsoft.Xna.Framework.Input;
+using SDL2;
+
+private void OnTextInput(object sender, TextInputEXT.TextInputEventArgs args)
+{
+	System.Console.WriteLine("TEXT ENTERED: " + args.Character.ToString());
+}
+
+public void StartTextInput()
+{
+	TextInputEXT.TextInput += OnTextInput;
+	SDL.SDL_StartTextInput();
+}
+
+public void StopTextInput()
+{
+	SDL.SDL_StopTextInput();
+	TextInputEXT.TextInput -= OnTextInput;
+}
+```
+
+In addition to standard text input, the TextInput event can push one of a series of symbols to represent various text input actions:
+
+```
+(char) 8 - Backspace
+(char) 9 - Tab
+(char) 13 - Enter
+(char) 22 - Control+V (Paste operator)
+```
+
+### SubmitFloatBufferEXT
+`public void SubmitFloatBufferEXT(float[] buffer)` is a new method for `DynamicSoundEffectInstance` that allows you to directly submit float samples to the source, without having to convert to signed 16-bit PCM data. Typically this is used to directly stream float samples that are often provided by default in audio decoders.
+
+This function is used exactly as the official `SubmitBuffer` method is used in XNA.
+
+### TextureDataFromStreamEXT
+`public static void TextureDataFromStream(Stream stream, out int width, out int height, out byte[] pixels)` is a new method for Texture2D that functions similarly to `Texture2D.FromStream()`, except that it does not generate a Texture2D instance. This is a convenience function that will only decode the image data for you.
