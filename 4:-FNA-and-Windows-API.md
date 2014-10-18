@@ -1,0 +1,64 @@
+### User32, Kernel32, etc.
+Some XNA games use the Windows API directly for features such as the event loop.
+
+FNA actually uses the SDL_Event loop internally, so you cannot directly replace the event loop as you would have it written in this case. Instead, use SDL_AddEventWatch or SDL_SetEventFilter:
+
+https://wiki.libsdl.org/SDL_AddEventWatch
+https://wiki.libsdl.org/SDL_SetEventFilter
+
+When SDL pumps events, these callbacks will be called with the relevant events.
+
+For a more complete guide to the SDL API, see the SDL wiki:
+
+https://wiki.libsdl.org/APIByCategory
+
+Most (if not all) Win32 functions can be replaced with an equivalent SDL call.
+
+### System.Drawing
+
+For the most part this is a harmless namespace, unless you make a call that depends on GDI+. `System.Drawing.Imaging` is particularly painful in this respect.
+
+The problem is that on Linux and Mac OS X, you will need libgdiplus, which has an _insane_ amount of dependencies, absolutely none of which you want.
+
+Sometimes you can simply replace this code with values or constants that replace the GDI-dependent values, but sometimes you may need a real replacement for things like software surface manipulation. In this case, you can use the SDL_Surface API:
+
+https://wiki.libsdl.org/CategorySurface
+
+### System.Windows.Forms
+
+In many XNA games, there is frequent use of the `System.Windows.Forms` namespace for various operations, mostly related to window management.
+
+We strongly recommend replacing this with SDL2 when moving to FNA. The SDL2 documentation can be found here:
+
+https://wiki.libsdl.org/APIByCategory
+
+Subsystems like SDL_Video, SDL_Cursor, and SDL_Clipboard should be able to provide you with the same functionality found in System.Windows.Forms.
+
+For example, if you want to use a messagebox:
+
+```
+#if SDL2
+	SDL2.SDL.SDL_ShowSimpleMessageBox(
+		SDL.SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR,
+		title,
+		message,
+		game.Window.Handle
+	);
+);
+#else
+	System.Windows.Forms.MessageBox.Show(
+		message,
+		title
+	);
+#endif
+```
+
+### Using the FNA GameWindow in System.Windows.Forms
+
+Because the `GameWindow.Handle` no longer directly refers to a Win32 HWND, System.Windows.Forms code that depends on this handle will no longer work. But, there is still a way to keep most of your code here.
+
+For an example on how to use FNA's `GameWindow.Handle` IntPtr for System.Windows.Forms, see this example:
+
+https://gist.github.com/flibitijibibo/cf282bfccc1eaeb47550
+
+Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border.
