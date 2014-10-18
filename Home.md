@@ -12,6 +12,11 @@ We also strictly use Free Open Source Software in FNA. The FNA project will not 
 
 For more information, see the table of contents on the right.
 
+### Customer Documentation
+Documentation for customers running FNA games can currently be found on the PCGamingWiki:
+
+http://pcgamingwiki.com/wiki/Engine:FNA
+
 ***
 
 ### Docs Coming Soon
@@ -30,11 +35,6 @@ https://gist.github.com/flibitijibibo/cf282bfccc1eaeb47550
 
 Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border.
 
-### User Documentation
-
-Documentation for customers running FNA games can currently be found on the PCGamingWiki:
-
-http://pcgamingwiki.com/wiki/Engine:FNA
 
 ### Roadmap
 
