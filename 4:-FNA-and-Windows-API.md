@@ -9,6 +9,8 @@ There exists an environment variable called MONO_IOMAP that can attempt to resol
 
 The solution is to just check your code to be sure that you do not depend on any Windows-specific behavior in your code. I recommend changing your code rather than your content's filenames, as that will retain consistency across all platforms without, say, having to worry about platform content folders X and Y when rebuilding your content. It's confusing and it probably won't work if you deploy from Windows anyway.
 
+Common helpful features in C# are `Path.DirectorySeparatorChar` and `Path.Combine()`, in `System.IO`.
+
 ### Environment.SpecialFolder
 
 For the most part, these simply don't work correctly on Linux or Mac OS X.
