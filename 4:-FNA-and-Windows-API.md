@@ -145,3 +145,64 @@ For an example on how to use FNA's `GameWindow.Handle` IntPtr for System.Windows
 https://gist.github.com/flibitijibibo/cf282bfccc1eaeb47550
 
 Note that you want the window to be borderless when attaching to a Panel. To do this, you can use the `GameWindow.IsBorderlessEXT` extension to remove the border.
+
+### C++/CLI Assemblies
+C++/CLI is not available in Mono, so these binaries cannot run anywhere except on Windows with .NET.
+
+The solution is to separate the C# half from the native C/C++ half, and access the native half with P/Invoke calls and native C entry points. For example:
+
+```
+/* somelib.h */
+#ifndef SOMELIB_H
+#define SOMELIB_H
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifdef _WIN32
+	#define EXPORTFN __declspec(dllexport)
+	#define DELEGATECALL __stdcall
+#else
+	#define EXPORTFN
+	#define DELEGATECALL
+#endif
+
+typedef void (DELEGATECALL *SomeCallback)(int32_t);
+
+EXPORTFN void SomeFunction(SomeCallback callback);
+
+#undef EXPORTFN
+#undef DELEGATECALL
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* SOMELIB_H */
+
+/* End somelib.h */
+
+/* somelib.c */
+#include "somelib.h"
+
+void SomeFunction(SomeCallback callback)
+{
+	callback(1337);
+}
+/* End somelib.c */
+
+/* SomeLib.cs */
+using System.Runtime.InteropServices;
+
+public static class SomeLib
+{
+	public delegate void SomeCallback(int result);
+
+	[DllImport("somelib.dll", CallingConvention = CallingConvenction.Cdecl)]
+	public static extern void SomeFunction(SomeCallback callback);
+}
+/* End SomeLib.cs */
+```
