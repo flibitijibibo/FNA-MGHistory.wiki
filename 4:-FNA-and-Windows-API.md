@@ -1,3 +1,69 @@
+### Environment.SpecialFolder
+
+For the most part, these simply don't work correctly on Linux or Mac OS X.
+
+If you use StorageDevice for all your file I/O, don't worry - we take care of this for you.
+
+* For Linux, save directories are meant to go in the location specified by the XDG specification.
+	* Config files should go in $XDG_CONFIG_HOME, or `~/.config/YourApp/`.
+	* Save data should go in $XDG_DATA_HOME, or `~/.local/share/YourApp/`.
+* For OSX, save directories are meant to go in the location required by Apple for certification.
+	* All user data should go in `~/Library/Application Support/YourApp/`.
+
+It is _strongly_ recommended that you try to determine these locations at runtime, rather than with platform defs. You want to be able to leverage our single-assembly portability!
+
+Here's an example for determining the save location at runtime:
+
+```
+using System;
+using System.IO;
+using SDL2;
+
+public const string GameName = "flibitGame";
+public static readonly string SaveDirectory = GetSaveDirectory();
+
+private static string GetSaveDirectory()
+{
+	string platform = SDL.SDL_GetPlatform();
+	if (platform.Equals("Windows"))
+	{
+		return Path.Combine(
+			Environment.GetFolderPath(
+				Environment.SpecialFolder.MyDocuments
+			),
+			"SavedGames",
+			GameName
+		);
+	}
+	else if (platform.Equals("Mac OS X"))
+	{
+		string osConfigDir = Environment.GetEnvironmentVariable("HOME");
+		if (String.IsNullOrEmpty(osConfigDir))
+		{
+			return "."; // Oh well.
+		}
+		osConfigDir += "/Library/Application Support";
+		return Path.Combine(osConfigDir, GameName);
+	}
+	else if (platform.Equals("Linux"))
+	{
+		string osConfigDir = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+		if (String.IsNullOrEmpty(osConfigDir))
+		{
+			osConfigDir = Environment.GetEnvironmentVariable("HOME");
+			if (String.IsNullOrEmpty(osConfigDir))
+			{
+				return "."; // Oh well.
+			}
+			osConfigDir += "/.local/share";
+		}
+		return Path.Combine(osConfigDir, GameName);
+	}
+	throw new Exception("SDL platform unhandled: " + platform);
+}
+
+```
+
 ### User32, Kernel32, etc.
 Some XNA games use the Windows API directly for features such as the event loop.
 
