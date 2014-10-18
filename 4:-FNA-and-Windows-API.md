@@ -1,3 +1,14 @@
+### File Paths
+Here are three things you may get hit by when running an FNA title on Linux and Mac OS X:
+
+* Paths are separated with `/`, NOT with `\`! We do what we can to accommodate this in FNA, but _you should not depend on us saving you here!_
+* On Linux, filenames are case-sensitive! For example, `fileName` is NOT the same as `Filename`!
+* There are no drive letters on Unix-like operating systems. For example, while a user folder on Windows is typically `C:\Users\flibitijibibo\`, on Linux it's typically `/home/flibitijibibo/`, and on Mac OS X it's `/Users/flibitijibibo/`.
+
+There exists an environment variable called MONO_IOMAP that can attempt to resolve these for you, but you should not depend on this feature, as it is neither guaranteed to work nor is it performant! Your I/O performance can get hit by this!
+
+The solution is to just check your code to be sure that you do not depend on any Windows-specific behavior in your code. I recommend changing your code rather than your content's filenames, as that will retain consistency across all platforms without, say, having to worry about platform content folders X and Y when rebuilding your content. It's confusing and it probably won't work if you deploy from Windows anyway.
+
 ### Environment.SpecialFolder
 
 For the most part, these simply don't work correctly on Linux or Mac OS X.
