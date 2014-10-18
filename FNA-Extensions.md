@@ -34,7 +34,7 @@ public void IsPS4Controller()
 Currently this is only supported on Linux. The following guide can be used by customers to enable this feature for their controller:
 
 
-To access this feature, simply allow write permission to the `brightness` files for the red/blue/green LEDs via `Code|/sys/class/leds/`. For example:
+To access this feature, simply allow write permission to the `brightness` files for the red/blue/green LEDs via `/sys/class/leds/`. For example:
 
 ```
 cd /sys/class/leds/
