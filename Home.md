@@ -21,7 +21,7 @@ http://pcgamingwiki.com/wiki/Engine:FNA
 
 This is what's left before FNA 1.0:
 
-https://github.com/flibitijibibo/MonoGame/issues?state=open
+https://github.com/flibitijibibo/FNA/issues?state=open
 
 There are also some larger tasks, but flibit intends to do this on his own, as part of a larger XNA port (or ports?):
 
