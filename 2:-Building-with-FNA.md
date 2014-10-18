@@ -16,7 +16,7 @@ Your projects' references are going to be the same as they were in XNA4, except 
 Once all of the projects have been made and are linking to FNA, your solution should now compile. Simple as that!
 
 ### Recompiling the Shaders
-Currently FNA depends on the MGFX format for OpenGL-compatible Effect shaders.
+Currently FNA depends on the MGFX format for OpenGL-compatible Effect shaders. This is inherited from the MonoGame project - we've made no changes to this subsystem, but we do intend to replace it at some point.
 
 To compile your shaders, compile 2MGFX, which you can find in the FNA repository under `Tools/2MGFX/`. The output should be a `2MGFX.exe`, which is a console application that will rebuild your shaders.
 
