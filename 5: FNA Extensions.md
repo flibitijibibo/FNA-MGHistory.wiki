@@ -47,7 +47,6 @@ Note that the folder noted above can change per instance, but the constant value
 
 
 To use the SetLightBarEXT extension:
-
 ```
 public void UpdateLightBar()
 {
@@ -59,6 +58,38 @@ public void UpdateLightBar()
 	{
 		GamePad.SetLightBarEXT(index, Color.Green);
 	}
+}
+```
+
+### SetStringMarkerEXT
+`public void SetStringMarker(string text)` is a new method for `GraphicsDevice` that abstracts access to functions like `glStringMarkerGREMEDY` and `D3DPERF_SetMarker`. It should only be accessed in a debug context, and like D3DPERF_SetMarker, you should account for when the function is not available at runtime.
+
+To use the SetStringMarkerEXT extension:
+```
+private bool failed = false;
+[Conditional("DEBUG")]
+public void GraphicsDebugString(string text)
+{
+	if (failed)
+	{
+		return;
+	}
+	try
+	{
+		graphicsDevice.SetStringMarkerEXT(text);
+	}
+	catch
+	{
+		failed = true;
+	}
+}
+
+public void DrawStuff()
+{
+	GraphicsDebugString("First set of polygons");
+	graphicsDevice.DrawIndexedPrimitives(...);
+	GraphicsDebugString("Second set of polygons");
+	graphicsDevice.DrawIndexedPrimitives(...);
 }
 ```
 
