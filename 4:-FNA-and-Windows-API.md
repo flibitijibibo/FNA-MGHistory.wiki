@@ -122,7 +122,7 @@ For example, if you want to use a messagebox:
 ```
 #if SDL2
 	SDL2.SDL.SDL_ShowSimpleMessageBox(
-		SDL.SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR,
+		SDL2.SDL.SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR,
 		title,
 		message,
 		game.Window.Handle
