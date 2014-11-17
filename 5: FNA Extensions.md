@@ -101,9 +101,9 @@ To use the TextInputEXT extension:
 using Microsoft.Xna.Framework.Input;
 using SDL2;
 
-private void OnTextInput(object sender, TextInputEXT.TextInputEventArgs args)
+private void OnTextInput(char c)
 {
-	System.Console.WriteLine("TEXT ENTERED: " + args.Character.ToString());
+	System.Console.WriteLine("TEXT ENTERED: " + c.ToString());
 }
 
 public void StartTextInput()
