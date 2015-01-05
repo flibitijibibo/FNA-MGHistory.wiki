@@ -29,7 +29,7 @@ This will soon be replaced by MojoShader#, which will be able to interpret your 
 https://github.com/flibitijibibo/FNA/issues/247
 
 ### Rebuilding WMA/WMV Files
-XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [http://www.vorbis.com/](Ogg Vorbis) for audio and [http://www.theora.org/](Ogg Theora) for video.
+XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [Ogg Vorbis](http://www.vorbis.com/) for audio and [Ogg Theora](http://www.theora.org/) for video.
 
 ### Running the FNA Output
 Once the FNA version has been built, copy over your Content folder and native libraries (which you should have downloaded along with FNA itself) into the output folder. From there, the game should be able to run!
