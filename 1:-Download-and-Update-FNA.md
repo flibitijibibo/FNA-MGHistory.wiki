@@ -20,7 +20,7 @@ Here's what we use and why:
 	* Your game uses Texture2D.FromStream() or Texture2D.SaveAsPng().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
 	* You wish to use a PNG rather than a BMP file for your window icon.
-* SDL2_mixer, Ogg, Vorbis, Vorbisfile: Only required if you use Song. We plan to remove SDL2_mixer soon.
+* Vorbisfile, Ogg, Vorbis: Only required if you use Song.
 * TheoraPlay, Ogg, Vorbis, Theora: Only required if you use the VideoPlayer.
 
 Currently, you can find most of the libraries precompiled here:
@@ -31,7 +31,6 @@ This archive contains all of the native libraries for Linux/Mac, and some of the
 * SDL2: http://www.libsdl.org/download-2.0.php
 * OpenAL Soft: http://kcat.strangesoft.net/openal.html
 * SDL2_image: https://www.libsdl.org/projects/SDL_image/
-* SDL2_mixer: https://www.libsdl.org/projects/SDL_mixer/
 
 ### 2. Update FNA
 To update FNA, simply enter the FNA directory and run `git pull`. This will update to the latest FNA version, assuming you have not made local changes that conflict with the upstream changes. If you do have local changes, store them elsewhere and update, or revert your changes. (By the way, if you really do have local changes, please let us know! We want working code in upstream, and it will make your life easier, we promise!)
