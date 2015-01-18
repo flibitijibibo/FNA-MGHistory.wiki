@@ -15,7 +15,7 @@ FNA uses several native libraries for various pieces of functionality, such as w
 Here's what we use and why:
 
 * SDL2: Used for window management, input, image I/O, etc.
-* OpenAL Soft: Used for Microsoft.Xna.Framework.Audio and the VideoPlayer.
+* OpenAL Soft: Used for the Audio and Media namespaces.
 * SDL2_image: Only required under the following conditions:
 	* Your game uses Texture2D.FromStream() or Texture2D.SaveAsPng().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
