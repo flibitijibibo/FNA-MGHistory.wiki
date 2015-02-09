@@ -16,6 +16,7 @@ Here's what we use and why:
 
 * SDL2: Used for window management, input, image I/O, etc.
 * OpenAL Soft: Used for the Audio and Media namespaces.
+* MojoShader: Used for the Graphics namespace and Effect support.
 * SDL2_image: Only required under the following conditions:
 	* Your game uses Texture2D.FromStream() or Texture2D.SaveAsPng().
 	* Your game uses raw images (rather than XNB) for Texture2D content.
