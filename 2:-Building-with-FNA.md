@@ -15,18 +15,10 @@ Your projects' references are going to be the same as they were in XNA4, except 
 
 Once all of the projects have been made and are linking to FNA, your solution should now compile. Simple as that!
 
-### Recompiling the Shaders
-Currently FNA depends on the MGFX format for OpenGL-compatible Effect shaders. This is inherited from the MonoGame project - we've made no changes to this subsystem, but we do intend to replace it at some point.
+### About Effect Support
+FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and effect binaries built by the DirectX SDK's Effect compiler.
 
-To compile your shaders, compile 2MGFX, which you can find in the FNA repository under `Tools/2MGFX/`. The output should be a `2MGFX.exe`, which is a console application that will rebuild your shaders.
-
-With the command prompt, `cd` to the location of 2MGFX.exe, and run the program. It should give you the instructions you need to compile your .fx files into .fxg files, which is what FNA will read as Effect binaries.
-
-There are currently a lot of problems with this format, so if you find that the shaders are busted, get in touch and we can try and figure out a workaround.
-
-This will soon be replaced by MojoShader#, which will be able to interpret your original XNB-packed compiled shaders as they ship on Windows without the need to recompile. If you're interested in getting this out ASAP, please refer to this issue:
-
-https://github.com/flibitijibibo/FNA/issues/247
+The only notable incompatibility is that we do not attempt to undo half-pixel offsets applied by the game or its shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
 
 ### Rebuilding WMA/WMV Files
 XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [Ogg Vorbis](http://www.vorbis.com/) for audio and [Ogg Theora](http://www.theora.org/) for video.
