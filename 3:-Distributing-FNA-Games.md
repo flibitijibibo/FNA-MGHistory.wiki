@@ -26,7 +26,7 @@ In the precompiled/ folder you will notice the following:
 
 What you're going to do is put the native libraries used by your game into the `osx/` folder (notice how there's already a dylib in there!), and you're going to place the game itself into the same folder as the Kick/DLL files.
 
-These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would your assemblies on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
+These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
 `Kick` and `kick.bin.osx` are going to be renamed to the name of your main EXE file. For example:
 
@@ -127,7 +127,7 @@ In the precompiled/ folder you will notice the following:
 
 What you're going to do is put the native libraries used by your game into the `lib/` and `lib64/` folders (notice how there are already sofiles in there!), and you're going to place the game itself into the same folder as the Kick/DLL files.
 
-These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would your assemblies on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
+These files you're looking at are a highly compacted Mono runtime that will be executing the C# assemblies, just as .NET would on Windows. The upside is, there are no system dependencies - the whole runtime is in this one folder, and all the native dependencies are in the lib folder. Convenient!
 
 `Kick`, `kick.bin.x86` and `kick.bin.x86_64` are going to be renamed to the name of your main EXE file. For example:
 
