@@ -18,37 +18,7 @@ Once all of the projects have been made and are linking to FNA, your solution sh
 ### About Effect Support
 FNA uses MojoShader to parse and rebuild Effect shaders to non-D3D graphics APIs. This allows us to use the original XNB-packed Effects built by XNA and effect binaries built by the DirectX SDK's Effect compiler.
 
-However, there are two compatibility concerns relating to OpenGL.
-
-#### Half Pixel Offsets
-FNA does not attempt to undo half-pixel offsets applied by the game or its shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
-
-#### Depth Clipping Accuracy
-Direct3D's depth clipping function is `[0, 1]`, whereas OpenGL's default depth clipping function is `[-1, 1]`. While we attempt to use [ARB_clip_control](https://www.opengl.org/registry/specs/ARB/clip_control.txt) to fix this, you should NOT depend on this to work (especially since the function was only made core in OpenGL 4.5)! You can fix this by clipping depth values manually, and this can be done at the shader level.
-
-Here's an example of how to do this:
-```
-// Thanks to FNA contributor Elisée for this example!
-// https://github.com/flibitijibibo/FNA/issues/282#issuecomment-73160489
-
-// Store the opposite of the transformed position Z component in the
-// unused Z component of the vertex shader output's tex coords:
-VertexShaderOutput VertexShaderFunction(VertexShaderInput input)
-{
-    VertexShaderOutput output;
-    // ...
-    output.TexCoord.z = -wvPosition.z;
-}
-
-// And then clip any pixel with a Z < 0 in the pixel shader:
-float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
-{
-    // ...
-    clip( input.TexCoord.z );
-    // ...
-    return color;
-}
-```
+The only notable incompatibility is that we do not attempt to undo half-pixel offsets applied by the game or its shaders. If you don't know what this is, don't worry. If you do know what this is and have applied them in your engine, simply remove them from the FNA version of your game and it should visually match D3D without any problems.
 
 ### Rebuilding WMA/WMV Files
 XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [Ogg Vorbis](http://www.vorbis.com/) for audio and [Ogg Theora](http://www.theora.org/) for video.
