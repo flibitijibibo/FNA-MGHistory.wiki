@@ -84,7 +84,7 @@ private static string GetSaveDirectory()
 ### User32, Kernel32, etc.
 Some XNA games use the Windows API directly for features such as the event loop.
 
-FNA actually uses the SDL_Event loop internally, so you cannot directly replace the event loop as you would have it written in this case. Instead, use SDL_AddEventWatch or SDL_SetEventFilter:
+FNA actually uses the SDL_Event loop internally, so you cannot directly replace the event loop as you would want to do with SDL_PollEvent. Instead, use SDL_AddEventWatch or SDL_SetEventFilter:
 
 https://wiki.libsdl.org/SDL_AddEventWatch
 https://wiki.libsdl.org/SDL_SetEventFilter
