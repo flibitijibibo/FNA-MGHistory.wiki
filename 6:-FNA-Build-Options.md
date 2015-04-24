@@ -41,13 +41,6 @@ You should NEVER enable this in your shipping build.
 
 Let your hacker customers self-build FNA, they'll know what to do.
 
-### RESIZABLE_WINDOW
-**Affected file: src/SDL2/SDL2_GameWindow.cs**
-
-So we've got this silly issue in SDL2's video API at the moment. We can't add/remove the resizable property to the SDL_Window*!
-
-So, if you want to have your GameWindow be resizable, uncomment this define.
-
 ### NO_STREAM_THREAD
 **Affected file: src/Media/Xiph/Song.cs**
 
