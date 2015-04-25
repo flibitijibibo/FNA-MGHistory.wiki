@@ -3,6 +3,13 @@ FNA will check for certain environment variables to perform certain tasks in a n
 ### FNA_AUDIO_DEVICE_NAME
 This is an environment variable that can be used to select an audio device other than the default as determined by FNA's sound backend. For example, this name might be something like "SB X-Fi Analog Stereo" for OpenAL Soft on Linux. Simply set this variable to the appropriate device name before running/initializing the game and FNA will use that device for audio contexts.
 
+### FNA_AUDIO_DISABLE_SOUND
+XNA4's behavior upon not finding any audio devices is to throw a `NoAudioHardwareException` when the game attempts to use the Audio namespace. While we follow this behavior in FNA, there are certain cases where having no sound may be your only option. Ideally this would be handled in the game engine, but in case of emergency, you can use this to run a NullDevice that tries to no-op as much as possible. This device's behavior is undefined, however, so use with caution!
+
+To use the NullDevice for sound, run this line somewhere before initializing your Game:
+
+`Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
+
 ### FNA_WORKAROUND_WINDOW_RESIZABLE
 SDL2 does not provide a means of enabling/disabling window resizability after the window has been created, so we check for this variable before window creation to determine whether or not to create the window with the SDL_WINDOW_RESIZABLE flag. Note that this still does not allow toggling AllowUserResizing!
 
