@@ -93,6 +93,27 @@ public void DrawStuff()
 }
 ```
 
+### GetKeyFromScancodeEXT
+`public static Keys GetKeyFromScancodeEXT(Keys scancode)` is a new method for `Keyboard` that translates a `Keys` value, interpreted as a scancode, into the actual `Keys` value based on the current keyboard layout. For example, on an AZERTY keyboard, GetKeyFromScancode(Keys.Q) will return Keys.A.
+
+To use the GetKeyFromScancodeEXT extension:
+```
+private Keys PlayerForward;
+private Keys PlayerBackward;
+private Keys PlayerStrafeLeft;
+private Keys PlayerStrafeRight;
+private Keys PlayerUse;
+public void AssignDefaultKeys()
+{
+    // Typically you might just assign a Keys value directly. Not here!
+    PlayerForward =     Keyboard.GetKeyFromScancode(Keys.W);
+    PlayerBackward =    Keyboard.GetKeyFromScancode(Keys.S);
+    PlayerStrafeLeft =  Keyboard.GetKeyFromScancode(Keys.A);
+    PlayerStrafeRight = Keyboard.GetKeyFromScancode(Keys.D);
+    PlayerUse =         Keyboard.GetKeyFromScancode(Keys.E);
+}
+```
+
 ### TextInputEXT
 `public static class Microsoft.Xna.Framework.TextInputEXT` is a new class that partially abstracts text input event handling.
 
