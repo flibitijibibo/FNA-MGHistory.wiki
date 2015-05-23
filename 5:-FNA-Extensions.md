@@ -106,11 +106,11 @@ private Keys PlayerUse;
 public void AssignDefaultKeys()
 {
     // Typically you might just assign a Keys value directly. Not here!
-    PlayerForward =     Keyboard.GetKeyFromScancode(Keys.W);
-    PlayerBackward =    Keyboard.GetKeyFromScancode(Keys.S);
-    PlayerStrafeLeft =  Keyboard.GetKeyFromScancode(Keys.A);
-    PlayerStrafeRight = Keyboard.GetKeyFromScancode(Keys.D);
-    PlayerUse =         Keyboard.GetKeyFromScancode(Keys.E);
+    PlayerForward =     Keyboard.GetKeyFromScancodeEXT(Keys.W);
+    PlayerBackward =    Keyboard.GetKeyFromScancodeEXT(Keys.S);
+    PlayerStrafeLeft =  Keyboard.GetKeyFromScancodeEXT(Keys.A);
+    PlayerStrafeRight = Keyboard.GetKeyFromScancodeEXT(Keys.D);
+    PlayerUse =         Keyboard.GetKeyFromScancodeEXT(Keys.E);
 }
 ```
 
