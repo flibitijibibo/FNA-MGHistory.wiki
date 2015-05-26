@@ -16,7 +16,6 @@ The solution is to just check your code to be sure that you do not depend on any
 Common helpful features in C# are `Path.DirectorySeparatorChar` and `Path.Combine()`, found in `System.IO`.
 
 ### Environment.SpecialFolder
-
 For the most part, these simply don't work correctly on Linux or Mac OS X.
 
 If you use StorageDevice for all your file I/O, don't worry - we take care of this for you.
@@ -97,8 +96,12 @@ https://wiki.libsdl.org/APIByCategory
 
 Most (if not all) Win32 functions can be replaced with an equivalent SDL call.
 
-### System.Drawing
+### DirectInput Support
+If you have a specialized DirectInput path for your XNA game, go ahead and take it out of your FNA build. FNA uses SDL_GameController for its GamePad implementation, which supports both XInput and DirectInput on Windows (and for Linux/Mac, we support the standard joystick input interfaces). Even for non-XInput controllers you can expect them to map to the 360 layout provided by GamePad; SDL_GameController pulls in configurations from its own internal database as well as the Steam Big Picture Mode database to automap any known joystick to the 360 layout. Additionally, FNA checks for [gamecontrollerdb.txt](https://github.com/gabomdq/SDL_GameControllerDB/) in the game's root folder so that developers and customers without access to the other databases may add their own configurations as well.
 
+For more information, see the [SDL_GameController documentation](https://wiki.libsdl.org/CategoryGameController).
+
+### System.Drawing
 For the most part this is a harmless namespace, unless you make a call that depends on GDI+. `System.Drawing.Imaging` is particularly painful in this respect.
 
 The problem is that on Linux and Mac OS X, you will need libgdiplus, which has an _insane_ amount of dependencies, absolutely none of which you want.
@@ -108,7 +111,6 @@ Sometimes you can simply replace this code with values or constants that replace
 https://wiki.libsdl.org/CategorySurface
 
 ### System.Windows.Forms
-
 In many XNA games, there is frequent use of the `System.Windows.Forms` namespace for various operations, mostly related to window management.
 
 We strongly recommend replacing this with SDL2 when moving to FNA. The SDL2 documentation can be found here:
@@ -137,7 +139,6 @@ For example, if you want to use a messagebox:
 ```
 
 ### Using the FNA GameWindow in System.Windows.Forms
-
 Because the `GameWindow.Handle` no longer directly refers to a Win32 HWND, System.Windows.Forms code that depends on this handle will no longer work. But, there is still a way to keep most of your code here.
 
 For an example on how to use FNA's `GameWindow.Handle` IntPtr for System.Windows.Forms, see this example:
