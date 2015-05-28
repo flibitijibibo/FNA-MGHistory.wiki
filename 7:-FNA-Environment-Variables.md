@@ -16,3 +16,6 @@ SDL2 does not provide a means of enabling/disabling window resizability after th
 To make your FNA window resizable, simply add this line before initializing your Game:
 
 `Environment.SetEnvironmentVariable("FNA_WORKAROUND_WINDOW_RESIZABLE", "1");`
+
+### FNA_OPENGL_FORCE_ES2
+FNA currently does not have support for OpenGL ES. However, we have provided a basis for porting FNA's OpenGL renderer to ES, and those that would like to try to port to ES platforms (Emscripten, Android, etc.) without having to deploy to those platforms can force enabling an ES context on desktop platforms. More information about this can be found [here](https://plus.google.com/+flibitijibibo/posts/A4MWDGYdCtn).
