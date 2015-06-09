@@ -23,6 +23,9 @@ The only notable incompatibility is that we do not attempt to undo half-pixel of
 ### Rebuilding WMA/WMV Files
 XNA uses Windows Media Player for the `Song` and the `VideoPlayer` implementations. Obviously we cannot use this in a multiplatform reimplementation, so currently we do not support WMA/WMV files. Instead, we support [Ogg Vorbis](http://www.vorbis.com/) for audio and [Ogg Theora](http://www.theora.org/) for video.
 
+### Rebuilding XACT WaveBanks
+XACT for Windows supports a codec called [xWMA](http://wiki.multimedia.cx/index.php?title=Microsoft_xWMA) for highly-compressed audio streams, rather than the XMA codec typically used on the 360. Like WMA support we do not have support for either of these, but you can still compress your WaveBanks with ADPCM. The file size will likely be larger, but the functionality of your XACT code/content should be exactly the same, and no changes are required if you do not use xWMA or XMA.
+
 ### Window Icons
 Typically a Windows application will use the embedded .ico image for both the window icon and the icon used in other parts of the OS, such as the taskbar. This actually turns out to be unusable on other platforms, so we instead use a separate bitmap file to set the process icon. For OSX you don't have to worry about this; the icns file that is discussed in the "Distributing" section will cover everything there. For Windows and Linux, simply place a bitmap file in the game's root directory. The bitmap's filename is the same string as the window title, minus the characters that are not allowed for filenames. At minimum we support BMP files, but if your game is using the SDL2_image dependency, you can use PNG files as well. In any case, the recommended image size is at least 512x512, as many desktops will use this icon for more than just the 16x16 image next to the window title.
 
