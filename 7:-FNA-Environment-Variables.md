@@ -6,6 +6,8 @@ This is an environment variable that can be used to select an audio device other
 ### FNA_AUDIO_DISABLE_SOUND
 XNA4's behavior upon not finding any audio devices is to throw a `NoAudioHardwareException` when the game attempts to use the Audio namespace. While we follow this behavior in FNA, there are certain cases where having no sound may be your only option. Ideally this would be handled in the game engine, but in case of emergency, you can use this to run a NullDevice that tries to no-op as much as possible. This device's behavior is undefined, however, so use with caution!
 
+Additionally, you may wish to use this environment variable if you intend to use a sound engine other than the XNA Audio/Media namespaces, such was Wwise, FMOD, etc.
+
 To use the NullDevice for sound, run this line somewhere before initializing your Game:
 
 `Environment.SetEnvironmentVariable("FNA_AUDIO_DISABLE_SOUND", "1");`
