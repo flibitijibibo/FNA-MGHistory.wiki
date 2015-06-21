@@ -17,7 +17,12 @@ SDL2 does not provide a means of enabling/disabling window resizability after th
 
 To make your FNA window resizable, simply add this line before initializing your Game:
 
-`Environment.SetEnvironmentVariable("FNA_WORKAROUND_WINDOW_RESIZABLE", "1");`
+`Environment.SetEnvironmentVariable("FNA_WORKAROUND_WINDOW_RESIZABLE", "1");
+
+### FNA_WORKAROUND_INVERT_YAXIS
+SDL_GameController does not provide a method of inverting controller inputs, which can make compatibility with certain hardware (read: Nintendo controllers) more difficult than it should be. This environment variable allows users to invert the Y axis value for the left/right stick values on FNA's end. Simply set this variable to "1" and all controllers will have their Y axes inverted.
+
+A mailing list thread for this SDL issue can be found [here](http://lists.libsdl.org/pipermail/sdl-libsdl.org/2015-May/000410.html).
 
 ### FNA_OPENGL_FORCE_ES2
 FNA currently does not have support for OpenGL ES. However, we have provided a basis for porting FNA's OpenGL renderer to ES, and those that would like to try to port to ES platforms (Emscripten, Android, etc.) without having to deploy to those platforms can force enabling an ES context on desktop platforms. More information about this can be found [here](https://plus.google.com/+flibitijibibo/posts/A4MWDGYdCtn).
