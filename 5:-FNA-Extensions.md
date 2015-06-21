@@ -31,20 +31,7 @@ public void IsPS4Controller()
 ### SetLightBarEXT
 `public static void SetLightBarEXT(PlayerIndex playerIndex, Color color)` is a new method for `GamePad` that allows you to set the color of the light bar on a DualShock 4 controller.
 
-Currently this is only supported on Linux. The following guide can be used by customers to enable this feature for their controller:
-
-
-To access this feature, simply allow write permission to the `brightness` files for the red/blue/green LEDs via `/sys/class/leds/`. For example:
-
-```
-cd /sys/class/leds/
-chmod 777 0003:054C:05C4.0021:red/brightness
-chmod 777 0003:054C:05C4.0021:green/brightness
-chmod 777 0003:054C:05C4.0021:blue/brightness
-```
-
-Note that the folder noted above can change per instance, but the constant value is `054C:05C4`, the hardware ID for the DualShock 4. Also note that you will need root access to run the chmod operations.
-
+Currently this is only supported on Linux. Users can refer to [this guide on the PCGamingWiki](http://pcgamingwiki.com/wiki/Engine:FNA#DualShock_4_Light_Bar_Support) to set up their hardware for this extension.
 
 To use the SetLightBarEXT extension:
 ```
