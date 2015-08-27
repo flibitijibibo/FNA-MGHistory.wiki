@@ -23,6 +23,13 @@ For those of you who are particularly well-behaved with your renderer and don't 
 
 Enjoy the boost, you've earned it.
 
+### VERBOSE_AL_DEBUGGING
+**Affected file: src/Audio/OpenALDevice.cs**
+
+OpenAL does not have a function similar to ARB_debug_output. Because of this, we only have alGetError to debug. In DEBUG, we call this once per frame.
+
+If you enable this define, we call this after every single AL operation, and throw an Exception when any errors show up. This makes finding problems a lot easier, but calling alGetError so often can slow things down.
+
 ### USE_SCANCODES
 **Affected file: src/SDL2/SDL2_GamePlatform.cs**
 
