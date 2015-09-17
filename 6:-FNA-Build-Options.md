@@ -1,9 +1,9 @@
 FNA's implementation of certain features may be configurable at build time - that is, parts of the implementation may be optional depending on how your game works. Additionally, there are ways in which functionality can be changed, potentially to the benefit of your game. These options are noted at the top of each file in the source tree, and the list of current options is as follows:
 
 ### DISABLE_FAUXBACKBUFFER
-**Affected files: src/Graphics/OpenGLDevice.cs, src/Graphics/OpenGLDevice_GL.cs**
+**Affected file: src/Graphics/OpenGLDevice.cs**
 
-If you want to debug GL without the extra FBO in your way, you can use this. Additionally, if you always use the desktop resolution in fullscreen mode, you can use this to optimize your game and even lower the GL requirements.
+If you want to debug GL without the extra FBO in your way, you can use this. Note that we only enable a faux-backbuffer when the window size is not equal to the backbuffer size!
 
 ### THREADED_GL
 **Affected file: src/Graphics/OpenGLDevice.cs**
