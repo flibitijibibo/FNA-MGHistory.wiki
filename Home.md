@@ -5,6 +5,8 @@ FNA is primarily developed by video game porter [Ethan Lee](http://www.flibitiji
 
 General information about FNA can be found on the [FNA website](http://fna-xna.github.io/).
 
+### How do I use FNA?
+
 This wiki is designed to be a step-by-step guide to getting your XNA game running on FNA:
 
 - The first three pages are the essential steps necessary to get any XNA title running on FNA, regardless of any other dependencies your game might have.
