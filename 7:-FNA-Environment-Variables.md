@@ -1,5 +1,12 @@
 FNA will check for certain environment variables to perform certain tasks in a non-default manner. For the most part these are meant to be used by both developers and customers, but there are also cases where we use environment variables as a means of working around a specific problem without requiring a build-time option/configuration.
 
+- [FNA_AUDIO_DEVICE_NAME](#fna_audio_device_name)
+- [FNA_AUDIO_DISABLE_SOUND](#fna_audio_disable_sound)
+- [FNA_WORKAROUND_WINDOW_RESIZABLE](#fna_workaround_window_resizable)
+- [FNA_WORKAROUND_INVERT_YAXIS](#fna_workaround_invert_yaxis)
+- [FNA_OPENGL_FORCE_CORE_PROFILE](#fna_opengl_force_core_profile)
+- [FNA_OPENGL_FORCE_ES2](#fna_opengl_force_es2)
+
 ### FNA_AUDIO_DEVICE_NAME
 This is an environment variable that can be used to select an audio device other than the default as determined by FNA's sound backend. For example, this name might be something like "SB X-Fi Analog Stereo" for OpenAL Soft on Linux. Simply set this variable to the appropriate device name before running/initializing the game and FNA will use that device for audio contexts.
 
