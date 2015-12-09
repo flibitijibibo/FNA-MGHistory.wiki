@@ -1,6 +1,15 @@
 FNA, in rare cases, will provide extensions to the XNA 4.0 Refresh specification in order to simplify often-unportable tasks, provide feature parity with other projects such as the MonoGame project, and so on.
 
-This is the full list of extensions found in FNA and how they should be used.
+This is the full list of extensions found in FNA and how they should be used:
+
+- [IsBorderlessEXT](#isborderlessext)
+- [GetGUIDEXT](#getguidext)
+- [SetLightBarEXT](#setlightbarext)
+- [SetStringMarkerEXT](#setstringmarkerext)
+- [GetKeyFromScancodeEXT](#getkeyfromscancodeext)
+- [TextInputEXT](#textinputext)
+- [SubmitFloatBufferEXT](#submitfloatbufferext)
+- [TextureDataFromStreamEXT](#texturedatafromstreamext)
 
 ### IsBorderlessEXT
 `public bool IsBorderlessEXT { get; set; }` is a new property for `GameWindow` that gives you the ability to show/hide the window border without having to perform direct interop on the `Handle` pointer.
