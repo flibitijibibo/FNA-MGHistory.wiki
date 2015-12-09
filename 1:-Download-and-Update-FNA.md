@@ -33,12 +33,12 @@ This archive contains all of the native libraries for Linux/Mac, and some of the
 * OpenAL Soft: http://kcat.strangesoft.net/openal.html
 * SDL2_image: https://www.libsdl.org/projects/SDL_image/
 
-### 2. Update FNA
+### 3. Update FNA
 To update FNA, simply enter the FNA directory and run `git pull`. This will update to the latest FNA version, assuming you have not made local changes that conflict with the upstream changes. If you do have local changes, store them elsewhere and update, or revert your changes. (By the way, if you really do have local changes, please let us know! We want working code in upstream, and it will make your life easier, we promise!)
 
 Sometimes, FNA will update one of its submodules. When this occurs, simply run `git submodule update` and the submodules will fully update. Again, this assumes that you have not made local changes to the submodules.
 
-### 3. Read FNA News Posts
+### 4. Read FNA News Posts
 Aside from the commit log, a good place to keep an eye on major FNA changes is to follow Ethan Lee on Google+:
 
 https://plus.google.com/+flibitijibibo
