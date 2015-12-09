@@ -1,5 +1,7 @@
 We strongly recommend using Git to download and update FNA. This tutorial will guide you through this process.
 
+If you are using an official zipped release of FNA, you only need to worry about step 2.
+
 ### 1. Clone FNA
 FNA uses several Git submodules to access the source to additional C# libraries, such as SDL2# and OpenAL#. To fully download FNA, add the `--recursive` parameter to your `git clone` command:
 
