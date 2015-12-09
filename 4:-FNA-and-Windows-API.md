@@ -1,6 +1,15 @@
 While we have set out to make our XNA reimplementation as portable as possible, this work can only ever make XNA itself portable. We cannot make your game portable automatically!
 
-Here are some common things we've seen that will get in the way of making your game 100% portable.
+Here are some common things we've seen that will get in the way of making your game 100% portable:
+
+- [File Paths](#file-paths)
+* [Environment.SpecialFolder](#environmentspecialfolder)
+* [User32, Kernel32, etc.](#user32-kernel32-etc)
+* [DirectInput Support](#directinput-support)
+* [System.Drawing](#systemdrawing)
+* [System.Windows.Forms](#systemwindowsforms)
+ * [Using the FNA GameWindow in System.Windows.Forms](#using-the-fna-gamewindow-in-systemwindowsforms)
+* [C++/CLI Assemblies](#ccli-assemblies)
 
 ### File Paths
 Here are three things you may get hit by when running an FNA title on Linux and Mac OS X:
