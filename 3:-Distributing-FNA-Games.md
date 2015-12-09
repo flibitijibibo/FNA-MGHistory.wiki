@@ -1,4 +1,8 @@
-At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players.
+At some point you will likely want to _ship_ your FNA game to customers, so here's a guide to shipping your game in a way that is hassle-free for players:
+
+- [Windows](#windows)
+- [Mac OS X](#mac-os-x)
+- [GNU/Linux](#gnulinux)
 
 ### Windows
 Because you're no longer shipping with XNA, you no longer need to provide the XNA4 redist package. However, we strongly recommend shipping with the following redist packages:
