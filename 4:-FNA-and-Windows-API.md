@@ -147,7 +147,7 @@ For example, if you want to use a messagebox:
 #endif
 ```
 
-### Using the FNA GameWindow in System.Windows.Forms
+#### Using the FNA GameWindow in System.Windows.Forms
 As mentioned in the previous section, you should NOT be using System.Windows.Forms when shipping an FNA game. However, if you simply want to use it for something like a developer-internal editor that's only used on Windows, there is still a way to hook the FNA window to a Form.
 
 Because the `GameWindow.Handle` no longer directly refers to a Win32 HWND, System.Windows.Forms code that depends on this handle will no longer work. But, there is still a way to keep most of your code here.
